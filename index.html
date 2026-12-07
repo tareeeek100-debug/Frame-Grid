@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frame &amp; Grid — Creative Studio</title>
+    <meta name="description" content="Frame & Grid is an independent creative studio designing fast websites, sharp graphics, and promo visuals for brands and businesses.">
+
+    <!-- Google Fonts: Plus Jakarta Sans, Instrument Serif, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Custom Theme Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        charcoal: '#0A0A0B',
+                        panel: '#111113',
+                        elevated: '#161619',
+                        offwhite: '#F3F2EE',
+                        stone: '#8A8A8E',
+                        cobalt: '#2563EB',
+                    },
+                    borderColor: {
+                        hairline: 'rgba(255, 255, 255, 0.10)',
+                        hairlineStrong: 'rgba(255, 255, 255, 0.20)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Subtle film-grain texture overlay for tactile studio depth */
+        .grain-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 60;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Architectural subtle background grid lines */
+        .swiss-grid-bg {
+            background-size: 64px 64px;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Smooth infinite marquee */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 28s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+
+        /* Scroll reveal transitions */
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Specimen tab transition */
+        .specimen-panel {
+            transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0B;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #232327;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #35353B;
+        }
+    </style>
+</head>
+<body class="bg-charcoal text-offwhite font-sans antialiased selection:bg-cobalt selection:text-offwhite overflow-x-hidden">
+
+    <!-- Subtle Film Grain Overlay -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- 1. TOP STICKY HEADER -->
+    <header class="sticky top-0 z-50 bg-charcoal/90 backdrop-blur-md border-b border-hairline">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+            <!-- Left: Minimalist FG. Monogram + Studio Label -->
+            <a href="#top" class="flex items-center gap-3 group focus:outline-none shrink-0">
+                <span class="text-xl sm:text-2xl font-extrabold tracking-tighter text-offwhite leading-none">
+                    FG<span class="text-cobalt">.</span>
+                </span>
+                <span class="h-4 w-px bg-white/15 hidden sm:inline-block" aria-hidden="true"></span>
+                <span class="font-mono text-[11px] tracking-[0.2em] uppercase text-stone group-hover:text-offwhite transition-colors hidden sm:inline-block">
+                    FRAME &amp; GRID
+                </span>
+            </a>
+
+            <!-- Center: Clean Nav Links -->
+            <nav class="hidden md:flex items-center gap-8" aria-label="Primary Navigation">
+                <a href="#work" class="text-sm text-stone hover:text-offwhite transition-colors">Work</a>
+                <a href="#services" class="text-sm text-stone hover:text-offwhite transition-colors">Services</a>
+                <a href="#process" class="text-sm text-stone hover:text-offwhite transition-colors">Process</a>
+                <a href="#contact" class="text-sm text-stone hover:text-offwhite transition-colors">Contact</a>
+            </nav>
+
+            <!-- Right: Status Pill + CTA -->
+            <div class="hidden md:flex items-center gap-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-hairline bg-panel">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cobalt opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-cobalt"></span>
+                    </span>
+                    <span class="font-mono text-[11px] text-stone tracking-tight">Available for projects</span>
+                </div>
+                <a href="#contact" class="inline-flex items-center justify-center px-4 py-2 rounded-md bg-offwhite text-charcoal text-xs font-semibold tracking-tight hover:bg-cobalt hover:text-offwhite transition-colors">
+                    Start a project
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden p-2.5 rounded-md border border-hairline bg-panel text-offwhite hover:border-hairlineStrong transition-colors">
+                <svg id="icon-menu" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                    <path stroke-linecap="square" d="M4 7h16M4 17h16" />
+                </svg>
+                <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                    <path stroke-linecap="square" d="M6 6l12 12M18 6L6 18" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-hairline bg-charcoal px-5 py-6">
+            <div class="flex flex-col space-y-4">
+                <div class="inline-flex items-center gap-2 pb-2 border-b border-hairline">
+                    <span class="w-2 h-2 rounded-full bg-cobalt"></span>
+                    <span class="font-mono text-xs text-stone">Available for projects</span>
+                </div>
+                <a href="#work" class="mobile-link text-base text-stone hover:text-offwhite py-1">Work</a>
+                <a href="#services" class="mobile-link text-base text-stone hover:text-offwhite py-1">Services</a>
+                <a href="#process" class="mobile-link text-base text-stone hover:text-offwhite py-1">Process</a>
+                <a href="#contact" class="mobile-link text-base text-offwhite font-semibold py-1">Contact</a>
+                <a href="#contact" class="mobile-link mt-2 inline-flex items-center justify-center px-5 py-3 rounded-md bg-cobalt text-offwhite text-sm font-semibold">
+                    Start a project
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- 2. EDITORIAL HERO SECTION -->
+        <section class="relative border-b border-hairline swiss-grid-bg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 border-x border-hairline bg-charcoal/80">
+                    <!-- Left 7 Columns: Editorial Copy -->
+                    <div class="lg:col-span-7 p-6 sm:p-10 lg:p-14 lg:border-r border-hairline flex flex-col justify-between">
+                        <div>
+                            <!-- Mono Eyebrow -->
+                            <div class="flex items-center justify-between gap-4 mb-8 sm:mb-12 pb-4 border-b border-hairline">
+                                <span class="font-mono text-[11px] sm:text-xs tracking-[0.18em] uppercase text-stone">
+                                    CREATIVE STUDIO — WEB &amp; VISUALS
+                                </span>
+                                <span class="font-mono text-[11px] text-stone hidden sm:inline">
+                                    EST. 2026
+                                </span>
+                            </div>
+
+                            <!-- Tight-tracked Editorial Headline -->
+                            <h1 class="text-4xl sm:text-5xl lg:text-[4.15rem] font-bold tracking-[-0.035em] text-offwhite leading-[1.03] mb-6 sm:mb-8">
+                                Clean websites &amp; visuals built to
+                                <span class="font-serif italic font-normal text-offwhite tracking-normal">stand out<span class="text-cobalt">.</span></span>
+                            </h1>
+
+                            <!-- Direct Human Subheadline -->
+                            <p class="text-base sm:text-lg text-stone leading-relaxed max-w-xl mb-10 sm:mb-12">
+                                We design fast websites, sharp graphics, and promo visuals for brands and businesses.
+                            </p>
+
+                            <!-- Action Buttons -->
+                            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                                <a href="#contact" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-md bg-cobalt text-offwhite text-sm font-semibold tracking-tight hover:bg-blue-500 transition-all active:scale-[0.98]">
+                                    <span>Start a project</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                                    </svg>
+                                </a>
+                                <a href="#work" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md border border-hairline bg-panel text-offwhite text-sm font-medium hover:border-hairlineStrong hover:bg-elevated transition-all">
+                                    <span>View selected work</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Metadata Bar -->
+                        <div class="mt-12 sm:mt-16 pt-6 border-t border-hairline grid grid-cols-3 gap-4">
+                            <div>
+                                <p class="font-mono text-[10px] uppercase tracking-widest text-stone mb-1">Focus</p>
+                                <p class="text-xs sm:text-sm font-medium text-offwhite">Web / Visuals</p>
+                            </div>
+                            <div>
+                                <p class="font-mono text-[10px] uppercase tracking-widest text-stone mb-1">First Step</p>
+                                <p class="text-xs sm:text-sm font-medium text-offwhite">Free Concept</p>
+                            </div>
+                            <div>
+                                <p class="font-mono text-[10px] uppercase tracking-widest text-stone mb-1">Turnaround</p>
+                                <p class="text-xs sm:text-sm font-medium text-offwhite">Fast &amp; Direct</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right 5 Columns: Interactive Architectural "Frame & Grid" Studio Specimen Card -->
+                    <div class="lg:col-span-5 p-6 sm:p-10 lg:p-10 border-t lg:border-t-0 border-hairline flex flex-col justify-between bg-panel/60">
+                        <!-- Specimen Top Bar -->
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-stone">
+                                SPECIMEN // LIVE PREVIEW
+                            </span>
+                            <span id="specimen-index" class="font-mono text-xs text-cobalt font-medium">01 / 03</span>
+                        </div>
+
+                        <!-- Interactive Viewport Frame -->
+                        <div class="relative rounded-lg border border-hairline bg-charcoal overflow-hidden aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/4] flex flex-col">
+                            <!-- Viewport Chrome -->
+                            <div class="h-8 px-3 border-b border-hairline flex items-center justify-between bg-panel/80 shrink-0">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-white/15"></span>
+                                    <span class="w-2 h-2 rounded-full bg-white/15"></span>
+                                    <span class="w-2 h-2 rounded-full bg-cobalt"></span>
+                                </div>
+                                <span id="specimen-filename" class="font-mono text-[10px] text-stone tracking-wider">grid-layout.fig</span>
+                            </div>
+
+                            <!-- Preview Stage -->
+                            <div class="relative flex-1 p-5 overflow-hidden">
+                                <!-- Specimen 01: Clean Website Wireframe -->
+                                <div id="specimen-0" class="specimen-panel absolute inset-0 p-5 flex flex-col justify-between opacity-100 translate-y-0">
+                                    <div class="flex items-center justify-between border-b border-hairline pb-3">
+                                        <span class="font-bold text-xs tracking-tighter">FG<span class="text-cobalt">.</span></span>
+                                        <div class="flex gap-2">
+                                            <span class="w-8 h-1.5 rounded-sm bg-white/15"></span>
+                                            <span class="w-8 h-1.5 rounded-sm bg-white/15"></span>
+                                            <span class="w-10 h-1.5 rounded-sm bg-cobalt"></span>
+                                        </div>
+                                    </div>
+                                    <div class="my-auto space-y-3">
+                                        <span class="inline-block font-mono text-[9px] uppercase tracking-widest px-2 py-0.5 border border-hairline text-stone rounded">RESPONSIVE SYSTEM</span>
+                                        <div class="space-y-2">
+                                            <div class="w-4/5 h-3.5 rounded-sm bg-offwhite/90"></div>
+                                            <div class="w-3/5 h-3.5 rounded-sm bg-offwhite/40"></div>
+                                        </div>
+                                        <div class="pt-2 flex items-center gap-2">
+                                            <span class="h-6 w-20 rounded bg-cobalt"></span>
+                                            <span class="h-6 w-16 rounded border border-hairline"></span>
+                                        </div>
+                                    </div>
+                                    <div class="grid grid-cols-3 gap-2 pt-3 border-t border-hairline">
+                                        <div class="h-10 rounded border border-hairline bg-panel p-2 flex flex-col justify-between">
+                                            <span class="w-3 h-1 bg-cobalt rounded-sm"></span>
+                                            <span class="w-full h-1 bg-white/15 rounded-sm"></span>
+                                        </div>
+                                        <div class="h-10 rounded border border-hairline bg-panel p-2 flex flex-col justify-between">
+                                            <span class="w-3 h-1 bg-white/30 rounded-sm"></span>
+                                            <span class="w-full h-1 bg-white/15 rounded-sm"></span>
+                                        </div>
+                                        <div class="h-10 rounded border border-hairline bg-panel p-2 flex flex-col justify-between">
+                                            <span class="w-3 h-1 bg-white/30 rounded-sm"></span>
+                                            <span class="w-full h-1 bg-white/15 rounded-sm"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Specimen 02: Typography / Poster Frame -->
+                                <div id="specimen-1" class="specimen-panel absolute inset-0 p-5 flex flex-col justify-between opacity-0 translate-y-2 pointer-events-none">
+                                    <div class="grid grid-cols-12 gap-2.5 h-full">
+                                        <div class="col-span-7 border border-hairline rounded bg-panel p-4 flex flex-col justify-between">
+                                            <div class="flex justify-between items-start">
+                                                <span class="font-mono text-[9px] text-stone">TYPE / 02</span>
+                                                <span class="w-2.5 h-2.5 rounded-full bg-cobalt"></span>
+                                            </div>
+                                            <div>
+                                                <p class="font-serif italic text-3xl sm:text-4xl text-offwhite leading-none">Form</p>
+                                                <p class="font-bold text-2xl sm:text-3xl tracking-tighter text-offwhite leading-none">&amp; Grid</p>
+                                            </div>
+                                            <div class="flex justify-between font-mono text-[8px] text-stone border-t border-hairline pt-2">
+                                                <span>SWISS SYSTEM</span>
+                                                <span>A3 POSTER</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-span-5 flex flex-col gap-2.5">
+                                            <div class="flex-1 rounded bg-offwhite p-3 flex flex-col justify-between text-charcoal">
+                                                <span class="font-mono text-[8px] uppercase font-semibold">Contrast</span>
+                                                <span class="text-xl font-extrabold tracking-tighter">Aa</span>
+                                            </div>
+                                            <div class="flex-1 rounded bg-cobalt p-3 flex flex-col justify-between text-offwhite">
+                                                <span class="font-mono text-[8px] uppercase">#2563EB</span>
+                                                <span class="font-mono text-[9px]">ACCENT</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Specimen 03: 16:9 Cinema Promo Frame with Timecode -->
+                                <div id="specimen-2" class="specimen-panel absolute inset-0 p-5 flex flex-col justify-center opacity-0 translate-y-2 pointer-events-none">
+                                    <div class="relative w-full aspect-video border border-hairlineStrong rounded bg-panel overflow-hidden flex flex-col justify-between p-3.5">
+                                        <!-- Viewfinder Corners -->
+                                        <span class="absolute top-2 left-2 w-2.5 h-2.5 border-t border-l border-offwhite/70"></span>
+                                        <span class="absolute top-2 right-2 w-2.5 h-2.5 border-t border-r border-offwhite/70"></span>
+                                        <span class="absolute bottom-2 left-2 w-2.5 h-2.5 border-b border-l border-offwhite/70"></span>
+                                        <span class="absolute bottom-2 right-2 w-2.5 h-2.5 border-b border-r border-offwhite/70"></span>
+
+                                        <!-- Top Camera Metadata -->
+                                        <div class="flex items-center justify-between font-mono text-[9px] text-stone z-10 px-1">
+                                            <span class="inline-flex items-center gap-1.5 text-offwhite">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-cobalt"></span> REC
+                                            </span>
+                                            <span>24FPS // 16:9</span>
+                                        </div>
+
+                                        <!-- Center Geometric Visual Composition -->
+                                        <div class="my-auto flex items-center justify-center relative">
+                                            <div class="w-20 h-20 rounded-full border border-hairline flex items-center justify-center">
+                                                <div class="w-10 h-10 rounded-full border border-cobalt/80 flex items-center justify-center">
+                                                    <span class="w-1.5 h-1.5 rounded-full bg-offwhite"></span>
+                                                </div>
+                                            </div>
+                                            <div class="absolute inset-x-6 h-px bg-white/10"></div>
+                                        </div>
+
+                                        <!-- Bottom Timecode -->
+                                        <div class="flex items-center justify-between font-mono text-[9px] text-stone z-10 px-1">
+                                            <span>ISO 400</span>
+                                            <span id="live-timecode" class="text-offwhite">00:00:14:08</span>
+                                        </div>
+                                    </div>
+                                    <div class="mt-3 flex items-center justify-between font-mono text-[10px] text-stone">
+                                        <span>PROMO DIRECTION</span>
+                                        <span>4K MASTER</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Switcher Controls -->
+                        <div class="mt-5 grid grid-cols-3 gap-2" role="tablist" aria-label="Studio Specimen Switcher">
+                            <button type="button" data-specimen="0" class="specimen-btn text-left p-2.5 rounded-md border border-cobalt bg-elevated transition-all cursor-pointer">
+                                <span class="block font-mono text-[10px] text-cobalt mb-0.5">01</span>
+                                <span class="block text-xs font-medium text-offwhite">Web Grid</span>
+                            </button>
+                            <button type="button" data-specimen="1" class="specimen-btn text-left p-2.5 rounded-md border border-hairline bg-charcoal hover:border-hairlineStrong transition-all cursor-pointer">
+                                <span class="block font-mono text-[10px] text-stone mb-0.5">02</span>
+                                <span class="block text-xs font-medium text-stone">Design</span>
+                            </button>
+                            <button type="button" data-specimen="2" class="specimen-btn text-left p-2.5 rounded-md border border-hairline bg-charcoal hover:border-hairlineStrong transition-all cursor-pointer">
+                                <span class="block font-mono text-[10px] text-stone mb-0.5">03</span>
+                                <span class="block text-xs font-medium text-stone">Cinema</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. EDITORIAL MARQUEE STRIP -->
+        <div class="border-b border-hairline bg-panel overflow-hidden py-3.5 select-none" aria-hidden="true">
+            <div class="animate-marquee font-mono text-xs sm:text-sm tracking-[0.22em] uppercase text-stone">
+                <div class="flex items-center shrink-0">
+                    <span class="px-6 text-offwhite">WEBSITES</span>
+                    <span class="text-cobalt">/</span>
+                    <span class="px-6">VISUAL DESIGN</span>
+                    <span class="text-cobalt">/</span>
+                    <span class="px-6 text-offwhite">VIDEO &amp; PHOTO</span>
+                    <span class="text-cobalt">/</span>
+                    <span class="px-6">FREE CONCEPT</span>
+                    <span class="text-cobalt">/</span>
+                    <span class="px-6 text-offwhite">WEBSITES</span>
+                    <span class="text-cobalt">/</span>
+                    <span class="px-6">VISUAL DESIGN</span>
+                    <span class="text-cobalt">/</span>
+                    <span class="px-6 text-offwhite">VIDEO &amp; PHOTO</span>
+                    <span class="text-cobalt">/</span>
+                    <span class="px-6">FREE CONCEPT</span>
+                    <span class="text-cobalt">/</span>
+                </div>
+                <div class="flex items-center shrink-0">
+                    <span class="px-6 text-offwhite">WEBSITES</span>
+                    <span class="text-cobalt">/</span>
+                    <span class="px-6">VISUAL DESIGN</span>
+                    <span class="text-cobalt">/</span>
+                    <span class="px-6 text-offwhite">VIDEO &amp; PHOTO</span>
+                    <span class="text-cobalt">/</span>
+                    <span class="px-6">FREE CONCEPT</span>
+                    <span class="text-cobalt">/</span>
+                    <span class="px-6 text-offwhite">WEBSITES</span>
+                    <span class="text-cobalt">/</span>
+                    <span class="px-6">VISUAL DESIGN</span>
+                    <span class="text-cobalt">/</span>
+                    <span class="px-6 text-offwhite">VIDEO &amp; PHOTO</span>
+                    <span class="text-cobalt">/</span>
+                    <span class="px-6">FREE CONCEPT</span>
+                    <span class="text-cobalt">/</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. SELECTED WORK / CONCEPT SHOWCASE -->
+        <section id="work" class="border-b border-hairline py-20 sm:py-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Section Header + Filter Tabs -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 sm:mb-16 reveal">
+                    <div>
+                        <p class="font-mono text-xs tracking-[0.18em] uppercase text-stone mb-3">
+                            01 — SELECTED WORK
+                        </p>
+                        <h2 class="text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-offwhite leading-tight">
+                            Studio concepts &amp; <span class="font-serif italic font-normal">visual systems.</span>
+                        </h2>
+                    </div>
+
+                    <!-- Filter Tabs -->
+                    <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects by category">
+                        <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-md text-xs font-mono uppercase tracking-wider bg-offwhite text-charcoal font-medium transition-colors cursor-pointer">
+                            All
+                        </button>
+                        <button type="button" data-filter="Websites" class="filter-btn px-4 py-2 rounded-md text-xs font-mono uppercase tracking-wider border border-hairline bg-panel text-stone hover:text-offwhite transition-colors cursor-pointer">
+                            Websites
+                        </button>
+                        <button type="button" data-filter="Design" class="filter-btn px-4 py-2 rounded-md text-xs font-mono uppercase tracking-wider border border-hairline bg-panel text-stone hover:text-offwhite transition-colors cursor-pointer">
+                            Design
+                        </button>
+                        <button type="button" data-filter="Video & Photo" class="filter-btn px-4 py-2 rounded-md text-xs font-mono uppercase tracking-wider border border-hairline bg-panel text-stone hover:text-offwhite transition-colors cursor-pointer">
+                            Video &amp; Photo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Asymmetric 2-Column Editorial Bento Grid -->
+                <div id="work-grid" class="grid grid-cols-1 md:grid-cols-12 gap-6">
+
+                    <!-- Project 1: Apex Coaching — Web Concept (7 cols on desktop) -->
+                    <article data-category="Websites" data-project="apex" class="project-card md:col-span-7 group rounded-lg border border-hairline bg-panel overflow-hidden hover:border-hairlineStrong transition-all cursor-pointer reveal">
+                        <!-- Bespoke Browser Wireframe Mockup -->
+                        <div class="aspect-[16/10] bg-charcoal border-b border-hairline p-5 sm:p-8 flex flex-col justify-between overflow-hidden relative">
+                            <div class="w-full h-full rounded-md border border-hairline bg-[#0E0E11] shadow-2xl overflow-hidden flex flex-col transition-transform duration-500 group-hover:scale-[1.02]">
+                                <!-- Browser Top Bar -->
+                                <div class="h-7 px-3 border-b border-hairline bg-panel flex items-center justify-between">
+                                    <div class="flex gap-1.5">
+                                        <span class="w-2 h-2 rounded-full bg-white/15"></span>
+                                        <span class="w-2 h-2 rounded-full bg-white/15"></span>
+                                        <span class="w-2 h-2 rounded-full bg-white/15"></span>
+                                    </div>
+                                    <span class="font-mono text-[9px] text-stone">apexcoaching.studio</span>
+                                    <span class="w-4"></span>
+                                </div>
+                                <!-- Website Inner Layout -->
+                                <div class="p-4 sm:p-6 flex-1 grid grid-cols-12 gap-4 items-center">
+                                    <div class="col-span-7 space-y-2.5">
+                                        <span class="font-mono text-[8px] uppercase tracking-widest text-cobalt">PERFORMANCE COACHING</span>
+                                        <p class="text-base sm:text-xl font-bold tracking-tight text-offwhite leading-tight">
+                                            Train with structure.<br>Built for real results.
+                                        </p>
+                                        <div class="flex gap-2 pt-1">
+                                            <span class="px-2.5 py-1 rounded bg-offwhite text-charcoal font-mono text-[8px] font-semibold">BOOK CALL</span>
+                                            <span class="px-2.5 py-1 rounded border border-hairline text-stone font-mono text-[8px]">PROGRAMS</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-span-5 h-full rounded border border-hairline bg-panel p-3 flex flex-col justify-between">
+                                        <div class="flex justify-between font-mono text-[8px] text-stone">
+                                            <span>WEEK 08</span>
+                                            <span class="text-cobalt">+18%</span>
+                                        </div>
+                                        <div class="flex items-end gap-1.5 h-16 pt-2">
+                                            <span class="flex-1 bg-white/10 h-1/3 rounded-sm"></span>
+                                            <span class="flex-1 bg-white/15 h-1/2 rounded-sm"></span>
+                                            <span class="flex-1 bg-white/25 h-2/3 rounded-sm"></span>
+                                            <span class="flex-1 bg-cobalt h-full rounded-sm"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 flex items-center justify-between gap-4">
+                            <div>
+                                <div class="flex items-center gap-2.5 mb-1.5">
+                                    <span class="font-mono text-[10px] uppercase tracking-widest text-cobalt">Websites</span>
+                                    <span class="text-white/20">•</span>
+                                    <span class="font-mono text-[10px] text-stone">Landing Page</span>
+                                </div>
+                                <h3 class="text-lg sm:text-xl font-semibold text-offwhite group-hover:text-cobalt transition-colors">
+                                    Apex Coaching — Web Concept
+                                </h3>
+                            </div>
+                            <span class="w-9 h-9 rounded-md border border-hairline flex items-center justify-center text-stone group-hover:text-offwhite group-hover:border-hairlineStrong transition-colors shrink-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+                                </svg>
+                            </span>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: Noir Roast — Product Visuals (5 cols on desktop) -->
+                    <article data-category="Design" data-project="noir" class="project-card md:col-span-5 group rounded-lg border border-hairline bg-panel overflow-hidden hover:border-hairlineStrong transition-all cursor-pointer reveal">
+                        <!-- Bespoke Editorial Poster & Packaging Composition -->
+                        <div class="aspect-[16/10] md:aspect-auto md:h-[calc(100%-96px)] min-h-[240px] bg-charcoal border-b border-hairline p-6 flex items-center justify-center relative overflow-hidden">
+                            <div class="w-44 sm:w-48 aspect-[3/4] rounded-sm border border-hairlineStrong bg-[#131315] p-4 flex flex-col justify-between relative transition-transform duration-500 group-hover:scale-[1.03] shadow-2xl">
+                                <!-- Subtle geometric light beam -->
+                                <div class="absolute top-0 right-0 w-20 h-20 bg-white/[0.04] rounded-bl-full pointer-events-none"></div>
+                                <div class="flex justify-between items-center font-mono text-[8px] text-stone border-b border-hairline pb-2">
+                                    <span>BATCH 04</span>
+                                    <span>250G</span>
+                                </div>
+                                <div class="my-auto">
+                                    <p class="font-serif italic text-2xl text-offwhite leading-none">Noir</p>
+                                    <p class="font-bold text-xl tracking-tight text-offwhite uppercase leading-none mt-0.5">Roast</p>
+                                    <div class="w-8 h-0.5 bg-cobalt mt-3"></div>
+                                </div>
+                                <div class="font-mono text-[7px] tracking-widest uppercase text-stone flex justify-between pt-2 border-t border-hairline">
+                                    <span>SINGLE ORIGIN</span>
+                                    <span>DARK</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 flex items-center justify-between gap-4">
+                            <div>
+                                <div class="flex items-center gap-2.5 mb-1.5">
+                                    <span class="font-mono text-[10px] uppercase tracking-widest text-cobalt">Design</span>
+                                    <span class="text-white/20">•</span>
+                                    <span class="font-mono text-[10px] text-stone">Packaging &amp; Poster</span>
+                                </div>
+                                <h3 class="text-lg sm:text-xl font-semibold text-offwhite group-hover:text-cobalt transition-colors">
+                                    Noir Roast — Product Visuals
+                                </h3>
+                            </div>
+                            <span class="w-9 h-9 rounded-md border border-hairline flex items-center justify-center text-stone group-hover:text-offwhite group-hover:border-hairlineStrong transition-colors shrink-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+                                </svg>
+                            </span>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: Veloce Studio — Promo Reel Frame (5 cols on desktop) -->
+                    <article data-category="Video & Photo" data-project="veloce" class="project-card md:col-span-5 group rounded-lg border border-hairline bg-panel overflow-hidden hover:border-hairlineStrong transition-all cursor-pointer reveal">
+                        <!-- Bespoke 16:9 Cinema Frame -->
+                        <div class="aspect-[16/10] bg-charcoal border-b border-hairline p-5 sm:p-6 flex items-center justify-center relative overflow-hidden">
+                            <div class="w-full aspect-video rounded border border-hairlineStrong bg-[#0E0E10] p-3.5 flex flex-col justify-between relative transition-transform duration-500 group-hover:scale-[1.03]">
+                                <!-- Framing Marks -->
+                                <span class="absolute top-2 left-2 w-2 h-2 border-t border-l border-offwhite/60"></span>
+                                <span class="absolute top-2 right-2 w-2 h-2 border-t border-r border-offwhite/60"></span>
+                                <span class="absolute bottom-2 left-2 w-2 h-2 border-b border-l border-offwhite/60"></span>
+                                <span class="absolute bottom-2 right-2 w-2 h-2 border-b border-r border-offwhite/60"></span>
+
+                                <div class="flex items-center justify-between font-mono text-[9px] text-stone px-1">
+                                    <span class="inline-flex items-center gap-1.5 text-offwhite">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-cobalt"></span> REC
+                                    </span>
+                                    <span>24FPS // RAW</span>
+                                </div>
+
+                                <div class="text-center my-auto">
+                                    <p class="font-mono text-[8px] tracking-[0.28em] uppercase text-stone mb-1">DIRECTOR'S CUT</p>
+                                    <p class="text-xl sm:text-2xl font-bold tracking-tighter text-offwhite">
+                                        VELOCE <span class="font-serif italic font-normal text-stone">01</span>
+                                    </p>
+                                </div>
+
+                                <div class="flex items-center justify-between font-mono text-[9px] text-stone px-1">
+                                    <span>16:9 WIDE</span>
+                                    <span>00:28:12</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 flex items-center justify-between gap-4">
+                            <div>
+                                <div class="flex items-center gap-2.5 mb-1.5">
+                                    <span class="font-mono text-[10px] uppercase tracking-widest text-cobalt">Video &amp; Photo</span>
+                                    <span class="text-white/20">•</span>
+                                    <span class="font-mono text-[10px] text-stone">Promo Visual</span>
+                                </div>
+                                <h3 class="text-lg sm:text-xl font-semibold text-offwhite group-hover:text-cobalt transition-colors">
+                                    Veloce Studio — Promo Reel Frame
+                                </h3>
+                            </div>
+                            <span class="w-9 h-9 rounded-md border border-hairline flex items-center justify-center text-stone group-hover:text-offwhite group-hover:border-hairlineStrong transition-colors shrink-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+                                </svg>
+                            </span>
+                        </div>
+                    </article>
+
+                    <!-- Project 4: Kova Athletics — Brand & Social Kit (7 cols on desktop) -->
+                    <article data-category="Design" data-project="kova" class="project-card md:col-span-7 group rounded-lg border border-hairline bg-panel overflow-hidden hover:border-hairlineStrong transition-all cursor-pointer reveal">
+                        <!-- Bespoke Social Grid & Typography Layout Mockup -->
+                        <div class="aspect-[16/10] bg-charcoal border-b border-hairline p-5 sm:p-8 flex items-center justify-center overflow-hidden">
+                            <div class="w-full h-full grid grid-cols-3 gap-3 transition-transform duration-500 group-hover:scale-[1.02]">
+                                <!-- Tile 1 -->
+                                <div class="rounded border border-hairline bg-offwhite text-charcoal p-3.5 flex flex-col justify-between">
+                                    <span class="font-mono text-[8px] uppercase font-semibold">KOVA / 01</span>
+                                    <p class="text-lg sm:text-2xl font-extrabold tracking-tighter leading-none">MOVE<br>FAST.</p>
+                                    <span class="w-5 h-0.5 bg-cobalt"></span>
+                                </div>
+                                <!-- Tile 2 -->
+                                <div class="rounded border border-hairline bg-panel p-3.5 flex flex-col justify-between">
+                                    <div class="flex justify-between">
+                                        <span class="font-mono text-[8px] text-stone">GRID</span>
+                                        <span class="w-2 h-2 rounded-full bg-cobalt"></span>
+                                    </div>
+                                    <p class="font-serif italic text-xl sm:text-2xl text-offwhite leading-tight">Built for endurance.</p>
+                                    <span class="font-mono text-[8px] text-stone">SERIES 03</span>
+                                </div>
+                                <!-- Tile 3 -->
+                                <div class="rounded border border-cobalt/40 bg-cobalt text-offwhite p-3.5 flex flex-col justify-between">
+                                    <span class="font-mono text-[8px] uppercase opacity-80">DROP 26</span>
+                                    <p class="text-base sm:text-lg font-bold tracking-tight leading-tight">NEW KIT LIVE NOW</p>
+                                    <span class="font-mono text-[8px] uppercase">@KOVA</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 flex items-center justify-between gap-4">
+                            <div>
+                                <div class="flex items-center gap-2.5 mb-1.5">
+                                    <span class="font-mono text-[10px] uppercase tracking-widest text-cobalt">Design</span>
+                                    <span class="text-white/20">•</span>
+                                    <span class="font-mono text-[10px] text-stone">Brand &amp; Social Kit</span>
+                                </div>
+                                <h3 class="text-lg sm:text-xl font-semibold text-offwhite group-hover:text-cobalt transition-colors">
+                                    Kova Athletics — Brand &amp; Social Kit
+                                </h3>
+                            </div>
+                            <span class="w-9 h-9 rounded-md border border-hairline flex items-center justify-center text-stone group-hover:text-offwhite group-hover:border-hairlineStrong transition-colors shrink-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+                                </svg>
+                            </span>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. SERVICES SECTION (EXACTLY 3 SERVICES) -->
+        <section id="services" class="border-b border-hairline py-20 sm:py-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14 reveal">
+                    <div class="lg:col-span-4">
+                        <p class="font-mono text-xs tracking-[0.18em] uppercase text-stone">
+                            02 — SERVICES
+                        </p>
+                    </div>
+                    <div class="lg:col-span-8">
+                        <h2 class="text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-offwhite leading-tight">
+                            Three focused disciplines. <span class="font-serif italic font-normal text-stone">Nothing extra.</span>
+                        </h2>
+                    </div>
+                </div>
+
+                <!-- Interactive Editorial List -->
+                <div class="border-t border-hairline reveal">
+                    <!-- Service 01: Websites -->
+                    <div class="service-row group border-b border-hairline py-8 sm:py-10 transition-colors hover:bg-panel/60 px-3 sm:px-6 -mx-3 sm:-mx-6 rounded-md">
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                            <div class="md:col-span-2 flex items-center gap-3">
+                                <span class="font-mono text-2xl sm:text-3xl font-medium text-cobalt">01</span>
+                                <span class="font-mono text-xs text-stone md:hidden">/ WEBSITES</span>
+                            </div>
+                            <div class="md:col-span-4">
+                                <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight text-offwhite group-hover:translate-x-1 transition-transform">
+                                    Websites
+                                </h3>
+                            </div>
+                            <div class="md:col-span-6 space-y-4">
+                                <p class="text-sm sm:text-base text-stone leading-relaxed">
+                                    Custom landing pages, business websites, and portfolios. Fast, responsive, and built cleanly from scratch.
+                                </p>
+                                <div class="flex flex-wrap gap-2 pt-1">
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded border border-hairline bg-charcoal text-stone group-hover:border-cobalt/50 group-hover:text-offwhite transition-colors">Landing Pages</span>
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded border border-hairline bg-charcoal text-stone group-hover:border-cobalt/50 group-hover:text-offwhite transition-colors">Business Sites</span>
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded border border-hairline bg-charcoal text-stone group-hover:border-cobalt/50 group-hover:text-offwhite transition-colors">Portfolios</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service 02: Design -->
+                    <div class="service-row group border-b border-hairline py-8 sm:py-10 transition-colors hover:bg-panel/60 px-3 sm:px-6 -mx-3 sm:-mx-6 rounded-md">
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                            <div class="md:col-span-2 flex items-center gap-3">
+                                <span class="font-mono text-2xl sm:text-3xl font-medium text-cobalt">02</span>
+                                <span class="font-mono text-xs text-stone md:hidden">/ DESIGN</span>
+                            </div>
+                            <div class="md:col-span-4">
+                                <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight text-offwhite group-hover:translate-x-1 transition-transform">
+                                    Design
+                                </h3>
+                            </div>
+                            <div class="md:col-span-6 space-y-4">
+                                <p class="text-sm sm:text-base text-stone leading-relaxed">
+                                    Brand visuals, social media graphics, posters, and product design built with clarity and taste.
+                                </p>
+                                <div class="flex flex-wrap gap-2 pt-1">
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded border border-hairline bg-charcoal text-stone group-hover:border-cobalt/50 group-hover:text-offwhite transition-colors">Brand Visuals</span>
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded border border-hairline bg-charcoal text-stone group-hover:border-cobalt/50 group-hover:text-offwhite transition-colors">Social Graphics</span>
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded border border-hairline bg-charcoal text-stone group-hover:border-cobalt/50 group-hover:text-offwhite transition-colors">Posters &amp; Product</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service 03: Video & Photo -->
+                    <div class="service-row group border-b border-hairline py-8 sm:py-10 transition-colors hover:bg-panel/60 px-3 sm:px-6 -mx-3 sm:-mx-6 rounded-md">
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                            <div class="md:col-span-2 flex items-center gap-3">
+                                <span class="font-mono text-2xl sm:text-3xl font-medium text-cobalt">03</span>
+                                <span class="font-mono text-xs text-stone md:hidden">/ VIDEO &amp; PHOTO</span>
+                            </div>
+                            <div class="md:col-span-4">
+                                <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight text-offwhite group-hover:translate-x-1 transition-transform">
+                                    Video &amp; Photo
+                                </h3>
+                            </div>
+                            <div class="md:col-span-6 space-y-4">
+                                <p class="text-sm sm:text-base text-stone leading-relaxed">
+                                    Short promo videos, visual product direction, and clean photo work tailored for online growth.
+                                </p>
+                                <div class="flex flex-wrap gap-2 pt-1">
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded border border-hairline bg-charcoal text-stone group-hover:border-cobalt/50 group-hover:text-offwhite transition-colors">Promo Videos</span>
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded border border-hairline bg-charcoal text-stone group-hover:border-cobalt/50 group-hover:text-offwhite transition-colors">Product Direction</span>
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded border border-hairline bg-charcoal text-stone group-hover:border-cobalt/50 group-hover:text-offwhite transition-colors">Clean Photography</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. PROCESS SECTION (3 HORIZONTAL GRID COLUMNS) -->
+        <section id="process" class="border-b border-hairline py-20 sm:py-28 bg-panel/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-14 reveal">
+                    <p class="font-mono text-xs tracking-[0.18em] uppercase text-stone mb-3">
+                        03 — HOW WE WORK
+                    </p>
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-offwhite">
+                        Simple, direct, <span class="font-serif italic font-normal text-stone">zero friction.</span>
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 border border-hairline rounded-lg overflow-hidden bg-charcoal reveal">
+                    <!-- Step 01 -->
+                    <div class="p-8 sm:p-10 border-b md:border-b-0 md:border-r border-hairline flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block font-mono text-xs text-cobalt mb-6">01.</span>
+                            <h3 class="text-xl font-semibold text-offwhite mb-3">Free Concept</h3>
+                            <p class="text-sm text-stone leading-relaxed">
+                                Send a quick message. We put together an initial direction so you can see the style first.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 02 -->
+                    <div class="p-8 sm:p-10 border-b md:border-b-0 md:border-r border-hairline flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block font-mono text-xs text-cobalt mb-6">02.</span>
+                            <h3 class="text-xl font-semibold text-offwhite mb-3">Build &amp; Refine</h3>
+                            <p class="text-sm text-stone leading-relaxed">
+                                Once you like the direction, we build the full site or visual package with fast feedback.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 03 -->
+                    <div class="p-8 sm:p-10 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block font-mono text-xs text-cobalt mb-6">03.</span>
+                            <h3 class="text-xl font-semibold text-offwhite mb-3">Launch Ready</h3>
+                            <p class="text-sm text-stone leading-relaxed">
+                                Clean final files or a live, ready-to-share website. No hassle.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. CONTACT SECTION -->
+        <section id="contact" class="py-20 sm:py-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mb-14 reveal">
+                    <p class="font-mono text-xs tracking-[0.18em] uppercase text-stone mb-4">
+                        04 — CONTACT
+                    </p>
+                    <h2 class="text-4xl sm:text-6xl font-bold tracking-[-0.035em] text-offwhite leading-[1.05] mb-5">
+                        Have a project in mind? <span class="font-serif italic font-normal text-cobalt">Let's talk.</span>
+                    </h2>
+                    <p class="text-base sm:text-lg text-stone">
+                        DM <span class="font-mono text-sm text-offwhite px-2 py-0.5 rounded bg-panel border border-hairline">'START'</span> for a free concept, or reach out directly below.
+                    </p>
+                </div>
+
+                <!-- 3 Interactive Contact Cards in a Clean Bordered Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 border border-hairline rounded-lg overflow-hidden bg-panel reveal">
+                    <!-- Card 1: WhatsApp -->
+                    <a href="https://wa.me/212714618240" target="_blank" rel="noopener noreferrer" class="group p-7 sm:p-8 border-b md:border-b-0 md:border-r border-hairline hover:bg-elevated transition-colors flex flex-col justify-between min-h-[190px]">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-xs uppercase tracking-widest text-stone">WhatsApp</span>
+                            <svg class="w-4 h-4 text-stone group-hover:text-cobalt group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+                            </svg>
+                        </div>
+                        <div class="mt-8">
+                            <p class="text-xl sm:text-2xl font-semibold tracking-tight text-offwhite group-hover:text-cobalt transition-colors">
+                                0714618240
+                            </p>
+                            <p class="font-mono text-[11px] text-stone mt-1.5">Direct message on WhatsApp</p>
+                        </div>
+                    </a>
+
+                    <!-- Card 2: Instagram -->
+                    <a href="https://instagram.com/frameandgrid.studio" target="_blank" rel="noopener noreferrer" class="group p-7 sm:p-8 border-b md:border-b-0 md:border-r border-hairline hover:bg-elevated transition-colors flex flex-col justify-between min-h-[190px]">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-xs uppercase tracking-widest text-stone">Instagram</span>
+                            <svg class="w-4 h-4 text-stone group-hover:text-cobalt group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+                            </svg>
+                        </div>
+                        <div class="mt-8">
+                            <p class="text-xl sm:text-2xl font-semibold tracking-tight text-offwhite group-hover:text-cobalt transition-colors break-words">
+                                @frameandgrid.studio
+                            </p>
+                            <p class="font-mono text-[11px] text-stone mt-1.5">DM "START" for a free concept</p>
+                        </div>
+                    </a>
+
+                    <!-- Card 3: Email + Copy Button -->
+                    <div class="p-7 sm:p-8 hover:bg-elevated transition-colors flex flex-col justify-between min-h-[190px]">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-xs uppercase tracking-widest text-stone">Email</span>
+                            <button id="copy-email-btn" type="button" class="font-mono text-[11px] px-3 py-1 rounded border border-hairline bg-charcoal text-offwhite hover:border-cobalt hover:text-cobalt transition-colors cursor-pointer">
+                                Copy Email
+                            </button>
+                        </div>
+                        <div class="mt-8">
+                            <a href="mailto:contact.frameandgrid@gmail.com" class="block text-base sm:text-lg font-semibold tracking-tight text-offwhite hover:text-cobalt transition-colors break-all">
+                                contact.frameandgrid@gmail.com
+                            </a>
+                            <p class="font-mono text-[11px] text-stone mt-1.5">Send project details anytime</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 8. MINIMAL FOOTER -->
+    <footer class="border-t border-hairline bg-charcoal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-3 text-xs text-stone">
+                <span class="text-base font-extrabold tracking-tighter text-offwhite">
+                    FG<span class="text-cobalt">.</span>
+                </span>
+                <span class="text-white/20">—</span>
+                <span>Frame &amp; Grid — Creative Studio</span>
+                <span class="text-white/20">•</span>
+                <span class="font-mono">&copy; 2026</span>
+            </div>
+
+            <a href="#top" class="font-mono text-xs text-stone hover:text-offwhite transition-colors">
+                Back to top &uarr;
+            </a>
+        </div>
+    </footer>
+
+    <!-- PROJECT DETAIL MODAL DRAWER -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="w-full max-w-xl rounded-lg border border-hairlineStrong bg-panel overflow-hidden shadow-2xl">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 border-b border-hairline flex items-center justify-between">
+                <span id="modal-category" class="font-mono text-xs uppercase tracking-widest text-cobalt">Category</span>
+                <button id="modal-close-btn" type="button" aria-label="Close modal" class="p-1.5 rounded border border-hairline text-stone hover:text-offwhite hover:border-hairlineStrong transition-colors cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="square" d="M6 6l12 12M18 6L6 18" />
+                    </svg>
+                </button>
+            </div>
+            <!-- Modal Body -->
+            <div class="p-6 sm:p-8 space-y-6">
+                <div>
+                    <h3 id="modal-title" class="text-2xl sm:text-3xl font-bold tracking-tight text-offwhite mb-3">
+                        Project Title
+                    </h3>
+                    <p id="modal-desc" class="text-sm sm:text-base text-stone leading-relaxed">
+                        Project description goes here.
+                    </p>
+                </div>
+
+                <!-- Project Metadata Grid -->
+                <div class="grid grid-cols-3 gap-4 py-4 border-y border-hairline">
+                    <div>
+                        <p class="font-mono text-[10px] uppercase tracking-widest text-stone mb-1">Role</p>
+                        <p id="modal-role" class="text-xs sm:text-sm font-medium text-offwhite">-</p>
+                    </div>
+                    <div>
+                        <p class="font-mono text-[10px] uppercase tracking-widest text-stone mb-1">Timeline</p>
+                        <p id="modal-timeline" class="text-xs sm:text-sm font-medium text-offwhite">-</p>
+                    </div>
+                    <div>
+                        <p class="font-mono text-[10px] uppercase tracking-widest text-stone mb-1">Deliverables</p>
+                        <p id="modal-deliverables" class="text-xs sm:text-sm font-medium text-offwhite">-</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3">
+                    <button id="modal-secondary-close" type="button" class="px-4 py-2.5 rounded-md border border-hairline text-xs font-medium text-stone hover:text-offwhite transition-colors cursor-pointer">
+                        Close
+                    </button>
+                    <a href="#contact" id="modal-request-btn" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-cobalt text-offwhite text-xs font-semibold hover:bg-blue-500 transition-colors">
+                        <span>Request a similar concept</span>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VANILLA JAVASCRIPT -->
+    <script>
+        (function () {
+            'use strict';
+
+            /* ---------------------------------------------------
+             * 1. Mobile Navigation Drawer
+             * --------------------------------------------------- */
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconMenu = document.getElementById('icon-menu');
+            const iconClose = document.getElementById('icon-close');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            function setMenuOpen(open) {
+                mobileMenu.classList.toggle('hidden', !open);
+                iconMenu.classList.toggle('hidden', open);
+                iconClose.classList.toggle('hidden', !open);
+                menuBtn.setAttribute('aria-expanded', String(open));
+            }
+
+            if (menuBtn) {
+                menuBtn.addEventListener('click', function () {
+                    const isHidden = mobileMenu.classList.contains('hidden');
+                    setMenuOpen(isHidden);
+                });
+                mobileLinks.forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        setMenuOpen(false);
+                    });
+                });
+            }
+
+            /* ---------------------------------------------------
+             * 2. Hero Interactive Studio Specimen Switcher
+             * --------------------------------------------------- */
+            const specimenBtns = document.querySelectorAll('.specimen-btn');
+            const specimenPanels = [
+                document.getElementById('specimen-0'),
+                document.getElementById('specimen-1'),
+                document.getElementById('specimen-2')
+            ];
+            const specimenIndexEl = document.getElementById('specimen-index');
+            const specimenFilenameEl = document.getElementById('specimen-filename');
+            const specimenMeta = [
+                { index: '01 / 03', file: 'grid-layout.fig' },
+                { index: '02 / 03', file: 'editorial-poster.ai' },
+                { index: '03 / 03', file: 'promo-master_24fps.mov' }
+            ];
+
+            function activateSpecimen(idx) {
+                specimenPanels.forEach(function (panel, i) {
+                    if (!panel) return;
+                    const active = i === idx;
+                    panel.classList.toggle('opacity-100', active);
+                    panel.classList.toggle('translate-y-0', active);
+                    panel.classList.toggle('opacity-0', !active);
+                    panel.classList.toggle('translate-y-2', !active);
+                    panel.classList.toggle('pointer-events-none', !active);
+                });
+
+                specimenBtns.forEach(function (btn, i) {
+                    const active = i === idx;
+                    btn.classList.toggle('border-cobalt', active);
+                    btn.classList.toggle('bg-elevated', active);
+                    btn.classList.toggle('border-hairline', !active);
+                    btn.classList.toggle('bg-charcoal', !active);
+
+                    const numSpan = btn.querySelector('span:first-child');
+                    const labelSpan = btn.querySelector('span:last-child');
+                    if (numSpan) {
+                        numSpan.classList.toggle('text-cobalt', active);
+                        numSpan.classList.toggle('text-stone', !active);
+                    }
+                    if (labelSpan) {
+                        labelSpan.classList.toggle('text-offwhite', active);
+                        labelSpan.classList.toggle('text-stone', !active);
+                    }
+                });
+
+                if (specimenIndexEl) specimenIndexEl.textContent = specimenMeta[idx].index;
+                if (specimenFilenameEl) specimenFilenameEl.textContent = specimenMeta[idx].file;
+            }
+
+            specimenBtns.forEach(function (btn) {
+                const idx = parseInt(btn.getAttribute('data-specimen'), 10);
+                btn.addEventListener('click', function () { activateSpecimen(idx); });
+                btn.addEventListener('mouseenter', function () { activateSpecimen(idx); });
+            });
+
+            // Subtle ticking timecode for cinema specimen
+            const timecodeEl = document.getElementById('live-timecode');
+            let frames = 8;
+            let seconds = 14;
+            setInterval(function () {
+                if (!timecodeEl) return;
+                frames += 1;
+                if (frames >= 24) {
+                    frames = 0;
+                    seconds = (seconds + 1) % 60;
+                }
+                const ss = String(seconds).padStart(2, '0');
+                const ff = String(frames).padStart(2, '0');
+                timecodeEl.textContent = '00:00:' + ss + ':' + ff;
+            }, 125);
+
+            /* ---------------------------------------------------
+             * 3. Selected Work Category Filter
+             * --------------------------------------------------- */
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const projectCards = document.querySelectorAll('.project-card');
+
+            filterBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const selected = btn.getAttribute('data-filter');
+
+                    filterBtns.forEach(function (b) {
+                        const isActive = b === btn;
+                        b.classList.toggle('bg-offwhite', isActive);
+                        b.classList.toggle('text-charcoal', isActive);
+                        b.classList.toggle('font-medium', isActive);
+                        b.classList.toggle('border', !isActive);
+                        b.classList.toggle('border-hairline', !isActive);
+                        b.classList.toggle('bg-panel', !isActive);
+                        b.classList.toggle('text-stone', !isActive);
+                    });
+
+                    projectCards.forEach(function (card) {
+                        const cat = card.getAttribute('data-category');
+                        const match = selected === 'all' || cat === selected;
+                        card.classList.toggle('hidden', !match);
+                    });
+                });
+            });
+
+            /* ---------------------------------------------------
+             * 4. Project Detail Modal Drawer
+             * --------------------------------------------------- */
+            const projectData = {
+                apex: {
+                    category: 'Websites',
+                    title: 'Apex Coaching — Web Concept',
+                    desc: 'A high-contrast, conversion-focused landing page built for an athletic performance coach. Designed with clear typography, structured program tiers, and instant WhatsApp booking.',
+                    role: 'Web Design & Build',
+                    timeline: '4 Days',
+                    deliverables: 'Responsive Site'
+                },
+                noir: {
+                    category: 'Design',
+                    title: 'Noir Roast — Product Visuals',
+                    desc: 'Minimalist packaging direction and editorial poster suite for a specialty coffee roaster. Built around Swiss grid proportions and high-contrast monochrome print aesthetics.',
+                    role: 'Visual Direction',
+                    timeline: '3 Days',
+                    deliverables: 'Packaging + Posters'
+                },
+                veloce: {
+                    category: 'Video & Photo',
+                    title: 'Veloce Studio — Promo Reel Frame',
+                    desc: 'Widescreen 16:9 promotional video direction and still lookbook frames designed for social launch campaigns. Clean pacing, deliberate framing, and crisp color contrast.',
+                    role: 'Promo Direction',
+                    timeline: '5 Days',
+                    deliverables: 'Promo Cut + Stills'
+                },
+                kova: {
+                    category: 'Design',
+                    title: 'Kova Athletics — Brand & Social Kit',
+                    desc: 'A cohesive social media template system and typographic identity for an independent sportswear label, engineered for fast, consistent campaign launches.',
+                    role: 'Brand & Social Design',
+                    timeline: '3 Days',
+                    deliverables: 'Social Kit + System'
+                }
+            };
+
+            const modal = document.getElementById('project-modal');
+            const modalCategory = document.getElementById('modal-category');
+            const modalTitle = document.getElementById('modal-title');
+            const modalDesc = document.getElementById('modal-desc');
+            const modalRole = document.getElementById('modal-role');
+            const modalTimeline = document.getElementById('modal-timeline');
+            const modalDeliverables = document.getElementById('modal-deliverables');
+            const modalCloseBtn = document.getElementById('modal-close-btn');
+            const modalSecondaryClose = document.getElementById('modal-secondary-close');
+            const modalRequestBtn = document.getElementById('modal-request-btn');
+
+            function openModal(key) {
+                const data = projectData[key];
+                if (!data || !modal) return;
+                modalCategory.textContent = data.category;
+                modalTitle.textContent = data.title;
+                modalDesc.textContent = data.desc;
+                modalRole.textContent = data.role;
+                modalTimeline.textContent = data.timeline;
+                modalDeliverables.textContent = data.deliverables;
+
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal() {
+                if (!modal) return;
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+
+            projectCards.forEach(function (card) {
+                card.addEventListener('click', function () {
+                    openModal(card.getAttribute('data-project'));
+                });
+            });
+
+            if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
+            if (modalSecondaryClose) modalSecondaryClose.addEventListener('click', closeModal);
+            if (modalRequestBtn) modalRequestBtn.addEventListener('click', closeModal);
+            if (modal) {
+                modal.addEventListener('click', function (e) {
+                    if (e.target === modal) closeModal();
+                });
+            }
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') closeModal();
+            });
+
+            /* ---------------------------------------------------
+             * 5. Copy Email Button (iframe-safe execCommand)
+             * --------------------------------------------------- */
+            const copyBtn = document.getElementById('copy-email-btn');
+            const emailStr = 'contact.frameandgrid@gmail.com';
+            let copyTimer = null;
+
+            if (copyBtn) {
+                copyBtn.addEventListener('click', function () {
+                    let ok = false;
+                    try {
+                        const ta = document.createElement('textarea');
+                        ta.value = emailStr;
+                        ta.setAttribute('readonly', '');
+                        ta.style.position = 'fixed';
+                        ta.style.opacity = '0';
+                        document.body.appendChild(ta);
+                        ta.select();
+                        ta.setSelectionRange(0, ta.value.length);
+                        ok = document.execCommand('copy');
+                        document.body.removeChild(ta);
+                    } catch (err) {
+                        ok = false;
+                    }
+
+                    if (ok) {
+                        copyBtn.textContent = 'Copied \u2713';
+                        copyBtn.classList.add('border-cobalt', 'text-cobalt');
+                        if (copyTimer) clearTimeout(copyTimer);
+                        copyTimer = setTimeout(function () {
+                            copyBtn.textContent = 'Copy Email';
+                            copyBtn.classList.remove('border-cobalt', 'text-cobalt');
+                        }, 2200);
+                    }
+                });
+            }
+
+            /* ---------------------------------------------------
+             * 6. Smooth Scroll Reveal Observer
+             * --------------------------------------------------- */
+            const revealEls = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+
+                revealEls.forEach(function (el) { observer.observe(el); });
+            } else {
+                revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+            }
+        })();
+    </script>
+</body>
+</html>
